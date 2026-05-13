@@ -1,0 +1,52 @@
+<idea-plugin>
+  <change-notes><![CDATA[<ul>
+    <li>2.1.1 - 修复 JNA 依赖未打入插件导致输入法切换无效的问题</li>
+    <li>2.1.0 - 新增光标颜色实际切换功能、输入法状态实时监控（手动切换也能识别）、焦点监听自动切换</li>
+    <li>2.0.0 - 全面重构，新增光标装饰器、符号替换、Vim模式支持、状态栏组件、自定义正则规则</li>
+    <li>1.0.0 - 初始版本发布</li>
+</ul>]]></change-notes>
+  <!-- 插件基本信息 -->
+  <id>SmartInputSwitcher</id>
+  <name>Smart Input Switcher</name>
+  <vendor>SmartInput</vendor>
+  <idea-version since-build="232" until-build="251.1" />
+  <description><![CDATA[Smart Input Switcher is an intelligent input method switching plugin for IntelliJ IDEA.
+It automatically switches between Chinese and English input methods based on your code context,
+significantly improving your coding efficiency.
+
+<p><b>Key Features:</b></p>
+<ul>
+    <li>Auto-switch input method based on code context (code area→English, comments/strings→Chinese)</li>
+    <li>Cursor decorator indicator: shows a small icon near the cursor to display current input method status</li>
+    <li>Supports Vim NORMAL mode auto-switch to English</li>
+    <li>Configurable regex matching rules to identify cursor scenarios</li>
+    <li>Auto-replace Chinese punctuation with English punctuation in Markdown</li>
+    <li>Status bar shows input method switching details</li>
+    <li>Supports multiple Windows input methods: Microsoft Pinyin, Sogou, WeChat, Baidu</li>
+</ul>]]></description>
+  <version>2.1.0</version>
+  <!-- 插件依赖 -->
+  <depends>com.intellij.modules.platform</depends>
+  <!-- IdeaVim 为可选依赖 -->
+  <extensions defaultExtensionNs="com.intellij">
+    <!-- Application Services -->
+    <applicationService serviceImplementation="com.smartinput.switcher.Settings" />
+    <!-- 设置界面 -->
+    <applicationConfigurable parentId="editor" instance="com.smartinput.switcher.SettingsConfigurable" id="SmartInputSwitcher.Settings" displayName="Smart Input Switcher" />
+    <!-- 状态栏组件 -->
+    <statusBarWidgetFactory id="SmartInputStatusBarWidget" implementation="com.smartinput.switcher.SmartInputStatusBarWidgetFactory" order="after Position" />
+    <!-- 通知组 -->
+    <notificationGroup id="Smart.Input.Switcher.Notifications" displayType="BALLOON" />
+    <!-- 启动活动：确保插件在项目打开时立即初始化（修复懒加载问题） -->
+    <postStartupActivity implementation="com.smartinput.switcher.SmartInputStartupActivity" />
+  </extensions>
+  <!-- 动作 -->
+  <actions>
+    <!-- 手动切换输入法 -->
+    <action id="SmartInputSwitcher.ToggleInputMethod" class="com.smartinput.switcher.ToggleInputMethodAction" text="切换输入法" description="手动切换输入法状态">
+      <keyboard-shortcut keymap="$default" first-keystroke="ctrl shift K" />
+    </action>
+    <!-- 显示 Smart Input Pro 菜单 -->
+    <action id="SmartInputSwitcher.ShowMenu" class="com.smartinput.switcher.ShowSmartInputMenuAction" text="Show Smart Input Pro Menu" description="显示 Smart Input Pro 菜单" />
+  </actions>
+</idea-plugin>

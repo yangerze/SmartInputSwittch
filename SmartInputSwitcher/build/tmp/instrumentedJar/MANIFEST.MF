@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Created-By: Gradle 8.5
+Build-JVM: 17.0.12 (JetBrains s.r.o. 17.0.12+7-b1000.54)
+Version: 2.1.0
+Build-Plugin: Gradle IntelliJ Plugin
+Build-Plugin-Version: 1.17.4
+Build-OS: Windows 10 10.0 amd64
+Build-SDK: IC-2023.2.8
+
